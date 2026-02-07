@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #d4848c;
+            --deep-rose: #b35d66;
+            --cream: #fef9f3;
+            --sage: #9db39e;
+            --charcoal: #3a3a3a;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #ffe8e8 100%);
+            color: var(--charcoal);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(212, 132, 140, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(157, 179, 158, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 
+                0 20px 60px rgba(212, 132, 140, 0.2),
+                0 0 0 1px rgba(212, 132, 140, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scene {
+            display: none;
+            animation: sceneEnter 0.6s ease-out;
+        }
+
+        .scene.active {
+            display: block;
+        }
+
+        @keyframes sceneEnter {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.25em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--charcoal);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.15em;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 132, 140, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 132, 140, 0.4);
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .final-message h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4em;
+            font-style: italic;
+            margin-top: 30px;
+            color: var(--deep-rose);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <div class="container">
+        <!-- Scene 1: Opening -->
+        <div class="scene active" id="scene1">
+            <h1>Hey Bebe 💕</h1>
+            <p>I've been thinking about all our times together, and I wanted to ask you something...</p>
+            <p>But first, let's take a little trip through our memories. Where should we start?</p>
+            <div class="choices">
+                <button onclick="goToScene('scene2')">
+                    <span><span class="emoji">🌸</span>Washington DC</span>
+                </button>
+                <button onclick="goToScene('scene3')">
+                    <span><span class="emoji">🍝</span>That "gourmet" Staten Island Italian place</span>
+                </button>
+                <button onclick="goToScene('deadend1')">
+                    <span><span class="emoji">🛍️</span>Your latest shopping haul</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scene 2: DC Cherry Blossoms -->
+        <div class="scene" id="scene2">
+            <h2>The Cherry Blossoms 🌸</h2>
+            <p>Remember our trips to DC during cherry blossom season? The farmers' market and the beautiful trees...</p>
+            <p>And that time you got absolutely demolished by that drink after two sips? 😄</p>
+            <p>We drove around after trying to find drinks for me so I could get drunk too but I didn’t so we left the rest for the cleaning crew lol.</p>
+            <p>I loved those trips with you. Speaking of trips...</p>
+            <div class="choices">
+                <button onclick="goToScene('scene4')">
+                    <span><span class="emoji">🏔️</span>Think about Switzerland in June</span>
+                </button>
+                <button onclick="goToScene('deadend2')">
+                    <span><span class="emoji">🥃</span>Round two with that drink 👊🏽</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scene 3: First Date -->
+        <div class="scene" id="scene3">
+            <h2>Our First Date 💫</h2>
+            <p>Staten Island. The park near the Brooklyn Bridge. I was so nervous.</p>
+            <p>Then we went to that Italian restaurant... and you ordered penne vodka that tasted like Chef Boyardee 😬😂</p>
+            <p>Buttttttttt that was also the night of our first kiss 😘. It was a really good night. 🙂</p>
+            <p>What should we remember next?</p>
+            <div class="choices">
+                <button onclick="goToScene('scene4')">
+                    <span><span class="emoji">🏔️</span>Our upcoming Switzerland trippp</span>
+                </button>
+                <button onclick="goToScene('deadend3')">
+                    <span><span class="emoji">🐱</span>Adopt 47 cats immediately</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scene 4: Switzerland -->
+        <div class="scene" id="scene4">
+            <h2>Switzerland Soon 🔜🇨🇭</h2>
+            <p>June can't come fast enough. Our first trip out of the country together!</p>
+            <p>I can already picture us exploring the mountains and the cities. Whats the architecture like there? I'm sure we will be looking at that too lol</p>
+            <p>Every adventure with you just gets better. Which brings me to why I made this whole thing...</p>
+            <div class="choices">
+                <button onclick="goToScene('scene5')">
+                    <span><span class="emoji">💕</span>Continue...</span>
+                </button>
+                <button onclick="goToScene('deadend4')">
+                    <span><span class="emoji">🎿</span>Move to Switzerland now</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scene 5: The Build-up -->
+        <div class="scene" id="scene5">
+            <h2>Soooooooo, Bebe Gyal 💝</h2>
+            <p>From Chef Boyardee pasta on our first date to cherry blossoms, from DC nights to Switzerland...</p>
+            <p>Every moment with you has been an adventure I never want to end.</p>
+            <p>Your such a beautiful and caring person, with your compassion for others, your love for depop, and the way you light up around every cat and dog you see...</p>
+            <p>You make everything better. So I have one very important question...</p>
+            <div class="choices">
+                <button onclick="goToScene('final')">
+                    <span><span class="emoji">❤️</span>Ask me already! 💁🏽‍♀️</span>
+                </button>
+                <button onclick="goToScene('deadend5')">
+                    <span><span class="emoji">🙈</span>But wait lets talk about Goob and Archie</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dead End 1: Shopping -->
+        <div class="scene" id="deadend1">
+            <h2>Okay But Real Talk... 🛍️</h2>
+            <p>Your shopping game is on point (PERRRRIODD)💅🏽, but I don't think reviewing your latest haul is setting da mood I'm going for Bebe. 😂</p>
+            <p>Let's try something a little more... us?</p>
+            <div class="choices">
+                <button onclick="goToScene('scene1')">
+                    <span><span class="emoji">↩️</span>Okay okay, let's try again</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dead End 2: Drinking Contest -->
+        <div class="scene" id="deadend2">
+            <h2>Absolutely Not 🥃</h2>
+            <p>Bebe, we both remember how that went last time. That thing was craaaazzzy tho it would have taken me down too.</p>
+            <p>How about we stick to the romantic stuff?</p>
+            <div class="choices">
+                <button onclick="goToScene('scene2')">
+                    <span><span class="emoji">↩️</span>Fine, back to the romantic stuff</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dead End 3: 47 Cats -->
+        <div class="scene" id="deadend3">
+            <h2>I knew you would pick this one man 🐱</h2>
+            <p>I know you love animals (same), but 47 cats is crazzyyyyy</p>
+            <p>Let's maybe focus on the whole Valentine's thing first? We can discuss our future cat army later.</p>
+            <div class="choices">
+                <button onclick="goToScene('scene3')">
+                    <span><span class="emoji">↩️</span>Okay okay, priorities</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dead End 4: Move to Switzerland -->
+        <div class="scene" id="deadend4">
+            <h2>Hold On Now 🏔️</h2>
+            <p>Like yeah sure but we should visit other places first before we choose where in Europe to move</p>
+            <p>Plus, I kind of have something important to ask you first...</p>
+            <div class="choices">
+                <button onclick="goToScene('scene4')">
+                    <span><span class="emoji">↩️</span>Right, the important thing...</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dead End 5: Architecture Talk -->
+        <div class="scene" id="deadend5">
+            <h2>Bebe... 🧍🏽‍♂️</h2>
+            <p>Hold on man let me ask my question</p>
+            <p>Please? 🥺</p>
+            <div class="choices">
+                <button onclick="goToScene('scene5')">
+                    <span><span class="emoji">↩️</span>Okay fine, ask away!</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Scene -->
+        <div class="scene" id="final">
+            <div class="final-message">
+                <h1>Will You Be My Valentine? 💕</h1>
+                <p style="font-size: 1.3em; margin: 30px 0;">From our Chef Boyardee beginnings to our Swiss adventures ahead, I want to share every moment with you.</p>
+                <p style="font-size: 1.3em;">You're my favorite adventure, Bebe.</p>
+                <div class="signature">
+                    Forever yours,<br>
+                    Your Beb 💝
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.getElementById('hearts').appendChild(heart);
+        }
+
+        // Create initial hearts
+        for (let i = 0; i < 15; i++) {
+            createHeart();
+        }
+
+        // Navigation function
+        function goToScene(sceneId) {
+            // Hide all scenes
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            // Show target scene
+            document.getElementById(sceneId).classList.add('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Add extra hearts on final scene
+            if (sceneId === 'final') {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
